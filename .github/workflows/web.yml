@@ -42,10 +42,9 @@ jobs:
       run: echo"application deployed successfully"
   failure_deployment:
     needs: build
-    if: failed()
+    if: failure()
     runs-on: ubuntu-latest
     steps:
     - name: application status
       run: echo"application deployment failed"
-      - 
   
