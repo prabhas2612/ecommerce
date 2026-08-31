@@ -1,23 +1,23 @@
-name: web-calculator
+name: build & deploy
 on: 
   push:
-    branches:
-      - main
-      - feature/**
-jobs: 
+    branches: 
+    - main
+    - feature/**
+jobs:
   build:
     if: startsWith(github.ref_name,'feature/dockerfile') && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: build the docker image
+      - name: Build the Docker image
         run: docker build -t calculator .
-      - name: Run the docker conatiner
+      - name: Run the Docker container
         run: docker run -dt --name web_calculator -p 8080:8080 calculator:latest
-      - name: Container list
+      - name: Container List
         run: docker ps -a
-      - name: check application health
+      - name: Check Application Health
         run: |
           echo "Waiting for the application to start..."
           sleep 3
@@ -37,14 +37,13 @@ jobs:
     needs: build
     if: success()
     runs-on: ubuntu-latest
-    steps: 
-    - name: application status
-      run: echo"application deployed successfully"
+    steps:
+      - name: Application Deployment Success
+        run: echo "Application deployed successfully"
   failure_deployment:
     needs: build
     if: failure()
     runs-on: ubuntu-latest
     steps:
-    - name: application status
-      run: echo"application deployment failed"
-  
+      - name: Application Deployment Failure
+        run: echo "Application deployment failed"
