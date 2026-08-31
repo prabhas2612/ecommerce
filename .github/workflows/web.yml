@@ -7,7 +7,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       - name: build the docker image
-        run: docker build -t calculator 
+        run: docker build -t calculator
       - name: Run the docker conatiner
         run: docker run -dt --name web_calculator -p 8080:8080 calculator:latest
       - name: Container list
