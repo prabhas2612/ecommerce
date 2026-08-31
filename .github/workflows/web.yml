@@ -1,7 +1,12 @@
 name: web-calculator
-on: workflow_dispatch
-jobs:
+on: 
+  push:
+    branches:
+      - main
+      - feature/**
+jobs: 
   build:
+    if: startsWith(github.ref_name,'feature/dockerfile') && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,3 +33,19 @@ jobs:
             docker logs web_calculator
             exit 1
           fi
+  success_deployment:
+    needs: build
+    if: success()
+    runs-on: ubuntu-latest
+    steps: 
+    - name: application status
+      run: echo"application deployed successfully"
+  failure_deployment:
+    needs: build
+    if: failed()
+    runs-on: ubuntu-latest
+    steps:
+    - name: application status
+      run: echo"application deployment failed"
+      - 
+  
